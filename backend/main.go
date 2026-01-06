@@ -26,6 +26,7 @@ func StartServer() error {
     mux := http.NewServeMux()
 
     mux.HandleFunc("POST /api/analyze/receipt", func(w http.ResponseWriter, r *http.Request) {
+	fmt.Printf("New request\n")
 	contentType := r.Header.Get("content-type")
 
 	body, err := io.ReadAll(r.Body)

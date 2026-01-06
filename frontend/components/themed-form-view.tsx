@@ -1,13 +1,15 @@
 import { PropsWithChildren } from "react";
-import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, ViewStyle } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 
 export interface ThemedFormViewProps extends PropsWithChildren {
+  containerStyle: ViewStyle
 }
 
 export function ThemedFormView({
-  children
+  children,
+  containerStyle,
 }: ThemedFormViewProps) {
   return <>
     <SafeAreaView
@@ -18,7 +20,10 @@ export function ThemedFormView({
         behavior={Platform.OS === "android" ? "height" : "padding"}
       >
         <ScrollView
-           contentContainerStyle={{ flexGrow: 1 }}
+           contentContainerStyle={[
+            {flexGrow: 1},
+            containerStyle,
+          ]}
         >
           {children}
         </ScrollView>

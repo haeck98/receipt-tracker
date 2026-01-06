@@ -5,9 +5,9 @@
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
+    "android": "APP_VARIANT=dev expo start --android",
+    "ios": "APP_VARIANT=dev expo start --ios",
+    "web": "APP_VARIANT=dev expo start --web",
     "lint": "expo lint"
   },
   "dependencies": {
